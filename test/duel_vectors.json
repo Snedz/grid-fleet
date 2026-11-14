@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "formula": "power * 2 + stamina + luck",
+  "vectors": [
+    {
+      "name": "defender wins on combined stats",
+      "input": {
+        "challenger": { "power": 10, "stamina": 20 },
+        "defender": { "power": 8, "stamina": 30 },
+        "luckSeed": "1"
+      },
+      "expected": {
+        "version": 1,
+        "challenger": { "power": 10, "stamina": 20, "luck": 10, "total": 50 },
+        "defender": { "power": 8, "stamina": 30, "luck": 6, "total": 52 },
+        "outcome": "defender"
+      }
+    },
+    {
+      "name": "challenger wins with a string seed",
+      "input": {
+        "challenger": { "power": 12, "stamina": 18 },
+        "defender": { "power": 9, "stamina": 30 },
+        "luckSeed": "harbor-42"
+      },
+      "expected": {
+        "version": 1,
+        "challenger": { "power": 12, "stamina": 18, "luck": 12, "total": 54 },
+        "defender": { "power": 9, "stamina": 30, "luck": 2, "total": 50 },
+        "outcome": "challenger"
+      }
+    },
+    {
+      "name": "seeded luck overturns a lower base score",
+      "input": {
+        "challenger": { "power": 8, "stamina": 10 },
+        "defender": { "power": 9, "stamina": 10 },
+        "luckSeed": "luck-51"
+      },
+      "expected": {
+        "version": 1,
+        "challenger": { "power": 8, "stamina": 10, "luck": 20, "total": 46 },
+        "defender": { "power": 9, "stamina": 10, "luck": 0, "total": 28 },
+        "outcome": "challenger"
+      }
+    },
+    {
+      "name": "equal scores draw",
+      "input": {
+        "challenger": { "power": 10, "stamina": 10 },
+        "defender": { "power": 10, "stamina": 10 },
+        "luckSeed": "tie-9"
+      },
+      "expected": {
+        "version": 1,
+        "challenger": { "power": 10, "stamina": 10, "luck": 11, "total": 41 },
+        "defender": { "power": 10, "stamina": 10, "luck": 11, "total": 41 },
+        "outcome": "draw"
+      }
+    },
+    {
+      "name": "zero stats still use the seed deterministically",
+      "input": {
+        "challenger": { "power": 0, "stamina": 0 },
+        "defender": { "power": 0, "stamina": 0 },
+        "luckSeed": "zero"
+      },
+      "expected": {
+        "version": 1,
+        "challenger": { "power": 0, "stamina": 0, "luck": 11, "total": 11 },
+        "defender": { "power": 0, "stamina": 0, "luck": 14, "total": 14 },
+        "outcome": "defender"
+      }
+    }
+  ]
+}

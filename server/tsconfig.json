@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES5",
+    "module": "None",
+    "outFile": "./build/handlers.js",
+    "strict": true,
+    "noImplicitAny": true,
+    "lib": ["ES5"],
+    "types": [],
+    "removeComments": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmitOnError": true
+  },
+  "files": ["src/handlers.ts", "src/nakama.d.ts"]
+}

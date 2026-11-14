@@ -1,0 +1,16 @@
+Grid Fleet's rules, client, and match module are original Mission Winning code (MIT, see LICENSE).
+
+Online play depends on, and does not vendor:
+
+- Nakama, Apache-2.0, https://github.com/heroiclabs/nakama
+  Server image: registry.heroiclabs.com/heroiclabs/nakama
+- @heroiclabs/nakama-js, Apache-2.0, https://github.com/heroiclabs/nakama-js
+  Bundled into dist/client.js for the browser. Its runtime dependencies are
+  js-base64 (BSD-3-Clause) and whatwg-fetch (MIT). @scarf/scarf (Apache-2.0)
+  is an install-time package and is not bundled.
+- PostgreSQL, PostgreSQL License, via the official postgres:16-alpine image.
+  Local development database only.
+
+Nakama's JavaScript runtime also accepts CockroachDB. This project does not
+ship a CockroachDB service because current CockroachDB builds use the Business
+Source License.

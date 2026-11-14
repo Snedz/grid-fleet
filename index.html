@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid Fleet — Mission Winning</title><style>
+body{font-family:system-ui,sans-serif;background:#0b1d2a;color:#e6f1f5;margin:0;padding:16px;text-align:center}
+.brand{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:#ffd166;margin:0}
+.boards{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(10,32px);gap:2px;background:#12364d;padding:4px;border-radius:6px}
+.cell{width:32px;height:32px;border:0;border-radius:3px;background:#1d5577;cursor:pointer;padding:0}
+.ship{background:#8aa1ad}.ghost{background:#4fc38a}.bad{background:#c0504d}
+.hit{background:#e8613c}.miss{background:#0e2c3e}.miss::after{content:'•';color:#7fb3cc}
+.aim:hover{outline:2px solid #ffd166}
+.sonar{outline:2px dashed #7dd3fc}
+button.ctl{margin:6px;padding:8px 14px;border-radius:6px;border:0;background:#ffd166;color:#1b2430;cursor:pointer}
+#status{min-height:1.5em;margin:10px}
+#timer{font-variant-numeric:tabular-nums;color:#ffd166;min-height:1.2em}
+.leaders{max-width:280px;margin:12px auto;text-align:left;padding-left:1.2em}
+.foot{opacity:.7;font-size:12px}
+</style></head><body>
+<p class="brand">Mission Winning</p>
+<h1>Grid Fleet</h1>
+<div>
+<button class="ctl" id="online" type="button">Find opponent</button>
+<button class="ctl" id="cancel" type="button">Cancel search</button>
+<button class="ctl" id="new" type="button">Play vs AI</button>
+<button class="ctl" id="rotate" type="button">Rotate (R)</button>
+<button class="ctl" id="auto" type="button">Auto-place</button>
+</div>
+<p id="status"></p>
+<p id="timer"></p>
+<div class="boards"><div><h3>Your waters</h3><div class="grid" id="mine"></div></div>
+<div><h3>Enemy waters</h3><div class="grid" id="enemy"></div></div></div>
+<h3>Wins</h3>
+<ol class="leaders" id="leaders"><li>Sign in to a local server to see the board.</li></ol>
+<p class="foot">An original Mission Winning game. Local Nakama only. No public server.</p>
+<script src="dist/client.js"></script></body></html>

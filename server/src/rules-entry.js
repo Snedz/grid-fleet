@@ -1,0 +1,20 @@
+// Entry for the esbuild bundle Nakama loads as GridFleetRules.
+export {
+  OP_PLACE_FLEET,
+  OP_FIRE,
+  OP_STATE,
+  OP_REJECT,
+  OP_GAME_OVER,
+  LEADERBOARD_ID,
+  MATCH_NAME,
+  TICK_RATE,
+  createMatch,
+  joinAttempt,
+  onJoin,
+  onLeave,
+  applyMessage,
+  advance,
+  viewFor,
+  takeAnnouncements,
+  scoreWrite,
+} from '../../src/match.js';
